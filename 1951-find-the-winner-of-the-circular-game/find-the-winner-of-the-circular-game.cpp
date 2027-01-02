@@ -1,19 +1,15 @@
 class Solution {
 public:
+    int find(int n,int k)
+    {
+        if(n==1)return 0;
+        int idx=find(n-1,k);
+        return (idx+k )% n;
+
+    }   
     int findTheWinner(int n, int k) 
     {
-     vector<int> v;
-     for(int i=1;i<=n;i++)
-     {
-        v.push_back(i);
-     }
-     int i=0;
-     while(v.size()>0)
-     {
-        int idx=(i+k-1)%v.size();
-        v.erase(v.begin()+idx);
-        i=idx;
-     }      
-     return v[0];
+        return find(n,k)+1;
     }
+    
 };
